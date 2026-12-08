@@ -1,6 +1,6 @@
 --!strict
--- Strips arcade HUD clutter (health bars, floating crosshairs, pings)
--- while preserving XSF's gun customization screen and binding ADS DoF.
+-- Strips arcade crosshair/ping clutter while keeping XSF's weapon hotbar,
+-- backpack (B), and customization (N) usable, and binds ADS DoF.
 
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
@@ -13,8 +13,6 @@ local DiegeticOverride = {}
 local SUPPRESSED_GUI_NAMES: { [string]: boolean } = {
 	XSF_Crosshair = true,
 	Crosshair = true,
-	XSF_HUD = true,
-	HUD = true,
 	XSF_Pings = true,
 	Pings = true,
 }
@@ -39,7 +37,6 @@ function DiegeticOverride.Start(): ()
 		end
 		playerGui.ChildAdded:Connect(function(child: Instance)
 			suppressIfArcadeGui(child)
-			-- Re-check after a frame in case XSF sets Enabled = true right after parenting.
 			task.defer(suppressIfArcadeGui, child)
 		end)
 	end
