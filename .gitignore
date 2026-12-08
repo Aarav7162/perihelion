@@ -1,0 +1,18 @@
+# Roblox Studio temporary & lock files
+*.rbxl.lock
+*.rbxlx.lock
+*.tmp
+*.bak
+
+# Heavy binary place/model files (keep XSF & Studio places local or in Releases)
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# Dependency / build caches
+Packages/
+ServerPackages/
+sourcemap.json
+.DS_Store
+Thumbs.db
