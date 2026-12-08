@@ -11,7 +11,7 @@ local VisualConfig = require(Shared:WaitForChild("VisualConfig"))
 
 local VerticalSliceHallway = {}
 
-VerticalSliceHallway.ENABLED = true
+VerticalSliceHallway.ENABLED = false -- Superseded by CampaignBuilder 5-chapter world
 
 local HALLWAY_LENGTH = 84
 local HALLWAY_WIDTH = 22

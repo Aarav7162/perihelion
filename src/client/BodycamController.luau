@@ -26,6 +26,14 @@ local currentFovOffset = 0
 
 local mouseDeltaAccum = Vector2.zero
 
+local tagLabel: TextLabel? = nil
+
+function BodycamController.SetChapterTag(code: string, upperRingLabel: string): ()
+	if tagLabel then
+		tagLabel.Text = string.format("REC ●  VANGUARD-1 // %s  [%s]", code, upperRingLabel)
+	end
+end
+
 local function createVignetteGui(): ()
 	local player = Players.LocalPlayer
 	if not player then
@@ -71,8 +79,9 @@ local function createVignetteGui(): ()
 	tag.TextXAlignment = Enum.TextXAlignment.Left
 	tag.TextColor3 = Color3.fromRGB(220, 225, 230)
 	tag.TextTransparency = 0.35
-	tag.Text = "REC ●  VANGUARD-1 // AX-01"
+	tag.Text = "REC ●  VANGUARD-1 // CH-01  [RING T+00h 04m]"
 	tag.Parent = gui
+	tagLabel = tag
 
 	gui.Parent = playerGui
 end
